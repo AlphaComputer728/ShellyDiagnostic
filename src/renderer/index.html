@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShellyDiag</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>ShellyDiag</h1>
+      <p>Pre-setup diagnostics and active hardware tests for Shelly devices.</p>
+    </div>
+    <div class="connection-panel">
+      <label for="targetIp">Target IP</label>
+      <input id="targetIp" value="192.168.33.1" />
+      <button id="detectBtn">Detect Device</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="safe">Safe Diagnostics</button>
+      <button class="tab" data-tab="active">Active Tests</button>
+      <button class="tab" data-tab="report">Report</button>
+      <button class="tab" data-tab="raw">Raw JSON</button>
+    </aside>
+
+    <section class="content">
+      <section id="overview" class="tab-panel active">
+        <div class="hero-card">
+          <div>
+            <h2 id="deviceTitle">No device detected yet</h2>
+            <p id="deviceSubtitle">Connect your computer to the Shelly AP, then click Detect Device.</p>
+          </div>
+          <div id="overallBadge" class="badge neutral">Idle</div>
+        </div>
+
+        <div class="actions-row">
+          <button id="runSafeBtn">Run Safe Diagnostics</button>
+          <button id="loadActiveBtn" class="secondary">Load Active Tests</button>
+        </div>
+
+        <div class="grid" id="overviewGrid"></div>
+      </section>
+
+      <section id="safe" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Safe Diagnostics</h2>
+            <p>Read-only checks. These do not change device state.</p>
+          </div>
+          <button id="runSafeBtn2">Run Safe Diagnostics</button>
+        </div>
+        <div id="safeResults" class="results-list empty-state">No diagnostics run yet.</div>
+      </section>
+
+      <section id="active" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Active Tests</h2>
+            <p>These tests may control relay/light outputs. Run only when the connected load is safe.</p>
+          </div>
+          <button id="loadActiveBtn2">Refresh Tests</button>
+        </div>
+
+        <div class="warning-box">
+          <strong>Safety rule:</strong> ShellyDiag restores the original output state when possible, but you must still make sure the attached appliance is safe to turn on/off.
+        </div>
+
+        <div id="activeTests" class="results-list empty-state">No active tests loaded yet.</div>
+        <h3>Active test results</h3>
+        <div id="activeResults" class="results-list empty-state">No active test results yet.</div>
+      </section>
+
+      <section id="report" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Support Report</h2>
+            <p>Copy or save this report for troubleshooting.</p>
+          </div>
+          <div class="actions-row compact">
+            <button id="copyReportBtn" class="secondary">Copy</button>
+            <button id="saveTextReportBtn">Save TXT</button>
+            <button id="saveJsonReportBtn">Save JSON</button>
+          </div>
+        </div>
+        <textarea id="reportText" spellcheck="false" placeholder="Run diagnostics to generate a report."></textarea>
+      </section>
+
+      <section id="raw" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Raw Snapshot JSON</h2>
+            <p>Useful for developers and support engineers.</p>
+          </div>
+        </div>
+        <pre id="rawJson">{}</pre>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

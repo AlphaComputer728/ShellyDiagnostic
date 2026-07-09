@@ -1,0 +1,53 @@
+{
+  "name": "shellydiag",
+  "version": "0.1.2",
+  "description": "Modular Shelly pre-setup diagnostics desktop app with firmware diagnostics and active tests",
+  "main": "src/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "check": "node scripts/check-syntax.js",
+    "pack": "electron-builder --dir",
+    "dist:linux": "electron-builder --linux AppImage",
+    "dist:mac": "electron-builder --mac dmg",
+    "dist:windows": "electron-builder --win nsis"
+  },
+  "keywords": [
+    "shelly",
+    "diagnostics",
+    "electron",
+    "iot"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^42.4.0",
+    "electron-builder": "^26.15.2"
+  },
+  "build": {
+    "appId": "com.shellydiag.app",
+    "productName": "ShellyDiag",
+    "files": [
+      "src/**/*",
+      "scripts/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.utilities"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  }
+}
