@@ -6,7 +6,7 @@
   "type": "commonjs",
   "scripts": {
     "start": "electron .",
-    "check": "node scripts/check-syntax.js",
+    "check": "node scripts/check-js.js",
     "pack": "electron-builder --dir",
     "dist:linux": "electron-builder --linux AppImage",
     "dist:mac": "electron-builder --mac dmg",
